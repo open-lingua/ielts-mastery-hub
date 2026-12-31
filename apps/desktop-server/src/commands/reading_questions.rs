@@ -1,10 +1,10 @@
 use tauri::State;
 
-use crate::database::Db;
-use crate::models::reading_questions::{
+use core_db::database::Db;
+use core_db::repositories::reading_questions as repo;
+use core_domain::models::reading_questions::{
     CreateReadingQuestion, ReadingQuestion, UpdateReadingQuestion,
 };
-use crate::repositories::reading_questions as repo;
 
 #[tauri::command]
 pub async fn get_reading_questions(

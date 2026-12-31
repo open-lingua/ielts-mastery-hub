@@ -1,8 +1,8 @@
 use tauri::State;
 
-use crate::database::Db;
-use crate::models::reading_tests::{CreateReadingTest, ReadingTest, UpdateReadingTest};
-use crate::repositories::reading_tests as repo;
+use core_db::database::Db;
+use core_db::repositories::reading_tests as repo;
+use core_domain::models::reading_tests::{CreateReadingTest, ReadingTest, UpdateReadingTest};
 
 #[tauri::command]
 pub async fn get_reading_tests(

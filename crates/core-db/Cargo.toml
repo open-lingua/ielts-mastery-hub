@@ -1,0 +1,17 @@
+[package]
+name = "core-db"
+version = "0.0.0"
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+core-domain.workspace = true
+sqlx.workspace = true
+tokio.workspace = true
+chrono.workspace = true
+uuid.workspace = true
+log.workspace = true
+
+[dev-dependencies]
+serde_json.workspace = true
+assert_matches.workspace = true

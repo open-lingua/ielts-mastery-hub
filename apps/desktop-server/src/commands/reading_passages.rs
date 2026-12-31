@@ -1,8 +1,10 @@
 use tauri::State;
 
-use crate::database::Db;
-use crate::models::reading_passages::{CreateReadingPassage, ReadingPassage, UpdateReadingPassage};
-use crate::repositories::reading_passages as repo;
+use core_db::database::Db;
+use core_db::repositories::reading_passages as repo;
+use core_domain::models::reading_passages::{
+    CreateReadingPassage, ReadingPassage, UpdateReadingPassage,
+};
 
 #[tauri::command]
 pub async fn get_reading_passages(

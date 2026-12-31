@@ -1,8 +1,8 @@
 use tauri::State;
 
-use crate::database::Db;
-use crate::models::writing_tasks::{CreateWritingTask, UpdateWritingTask, WritingTask};
-use crate::repositories::writing_tasks as repo;
+use core_db::database::Db;
+use core_db::repositories::writing_tasks as repo;
+use core_domain::models::writing_tasks::{CreateWritingTask, UpdateWritingTask, WritingTask};
 
 #[tauri::command]
 pub async fn get_writing_tasks(

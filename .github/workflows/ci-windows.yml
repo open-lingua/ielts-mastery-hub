@@ -52,29 +52,25 @@ jobs:
           shared-key: "backend-${{ runner.os }}-${{ hashFiles('Cargo.lock') }}"
           cache-on-failure: true
       - name: Check formatting (cargo fmt)
-        working-directory: apps/desktop-server
-        run: cargo fmt --check
+        run: cargo fmt --all --check
       - name: Prepare SQLite database
         working-directory: apps/desktop-server
         shell: pwsh
         run: |
-          Get-ChildItem -Path "src/database/migrations" -Filter *.sql |
+          Get-ChildItem -Path "../../crates/core-db/src/database/migrations" -Filter *.sql |
             Sort-Object Name |
             ForEach-Object {
               Get-Content -Raw $_.FullName | sqlite3 dev.db
             }
       - name: Lint Rust (clippy)
-        working-directory: apps/desktop-server
         env:
           DATABASE_URL: sqlite:apps/desktop-server/dev.db
-        run: cargo clippy -- -D warnings
+        run: cargo clippy --workspace -- -D warnings
       - name: Build test binaries
-        working-directory: apps/desktop-server
         env:
           DATABASE_URL: sqlite:apps/desktop-server/dev.db
-        run: cargo test --no-run
+        run: cargo test --workspace --no-run
       - name: Run Rust tests
-        working-directory: apps/desktop-server
         env:
           DATABASE_URL: sqlite:apps/desktop-server/dev.db
-        run: cargo test --no-fail-fast
+        run: cargo test --workspace --no-fail-fast

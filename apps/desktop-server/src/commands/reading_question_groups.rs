@@ -1,10 +1,10 @@
 use tauri::State;
 
-use crate::database::Db;
-use crate::models::reading_question_groups::{
+use core_db::database::Db;
+use core_db::repositories::reading_question_groups as repo;
+use core_domain::models::reading_question_groups::{
     CreateReadingQuestionGroup, ReadingQuestionGroup, UpdateReadingQuestionGroup,
 };
-use crate::repositories::reading_question_groups as repo;
 
 #[tauri::command]
 pub async fn get_reading_question_groups(

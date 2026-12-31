@@ -1,9 +1,9 @@
 use tauri::State;
 
-use crate::database::Db;
-use crate::models::ai_configurations::{AiConfigurationSummary, SaveAiConfiguration};
-use crate::services::ai_configuration_service as service;
-use crate::state::AiConfigKey;
+use core_db::database::Db;
+use core_domain::models::ai_configurations::{AiConfigurationSummary, SaveAiConfiguration};
+use core_services::services::ai_configuration_service as service;
+use core_services::state::AiConfigKey;
 
 #[tauri::command]
 pub async fn list_ai_configurations(

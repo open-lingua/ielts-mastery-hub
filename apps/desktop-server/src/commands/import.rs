@@ -1,8 +1,8 @@
 use serde::{Deserialize, Serialize};
 use tauri::State;
 
-use crate::database::Db;
-use crate::services::import_service::{self, errors_to_string, AudioAssignment, AudioMeta};
+use core_db::database::Db;
+use core_services::services::import_service::{self, errors_to_string, AudioAssignment, AudioMeta};
 
 #[derive(Debug, Deserialize)]
 pub struct AudioMetaInput {
@@ -29,7 +29,7 @@ pub struct ImportPreview {
     pub duplicate_of: Option<String>,
 }
 
-fn count_reading(data: &crate::models::import::ReadingImport) -> (usize, usize, usize) {
+fn count_reading(data: &core_domain::models::import::ReadingImport) -> (usize, usize, usize) {
     let groups: usize = data.passages.iter().map(|p| p.question_groups.len()).sum();
     let questions: usize = data
         .passages
@@ -40,7 +40,7 @@ fn count_reading(data: &crate::models::import::ReadingImport) -> (usize, usize, 
     (data.passages.len(), groups, questions)
 }
 
-fn count_listening(data: &crate::models::import::ListeningImport) -> (usize, usize, usize) {
+fn count_listening(data: &core_domain::models::import::ListeningImport) -> (usize, usize, usize) {
     let groups: usize = data.sections.iter().map(|s| s.question_groups.len()).sum();
     let questions: usize = data
         .sections
