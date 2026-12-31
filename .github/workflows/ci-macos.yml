@@ -12,41 +12,29 @@ jobs:
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: oven-sh/setup-bun@v2
+      - uses: actions/setup-node@v4
         with:
-          bun-version: latest
-      - name: Cache bun dependencies
-        uses: actions/cache@v4
-        with:
-          path: ~/.bun/install/cache
-          key: ${{ runner.os }}-bun-${{ hashFiles('bun.lock') }}
-          restore-keys: |
-            ${{ runner.os }}-bun-
-      - run: bun install --frozen-lockfile
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
       - name: Verify version strings agree across tracked files
-        run: bun scripts/check-version-consistency.mjs
+        run: npm run check:versions
       - name: Run scripts/ unit tests (e.g. MSI version derivation)
-        run: bun run test:scripts
+        run: npm run test:scripts
 
   frontend:
     name: Frontend - Lint, Test & Build
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: oven-sh/setup-bun@v2
+      - uses: actions/setup-node@v4
         with:
-          bun-version: latest
-      - name: Cache bun dependencies
-        uses: actions/cache@v4
-        with:
-          path: ~/.bun/install/cache
-          key: ${{ runner.os }}-bun-${{ hashFiles('bun.lock') }}
-          restore-keys: |
-            ${{ runner.os }}-bun-
-      - run: bun install --frozen-lockfile
-      - run: bun run lint
-      - run: bun run test
-      - run: bun run build
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run test
+      - run: npm run build
 
   backend:
     name: Backend - Rust Tests
@@ -60,30 +48,30 @@ jobs:
           components: clippy, rustfmt
       - uses: Swatinem/rust-cache@v2
         with:
-          workspaces: "src/core -> target"
-          shared-key: "backend-${{ runner.os }}-${{ hashFiles('src/core/Cargo.lock') }}"
+          workspaces: ". -> target"
+          shared-key: "backend-${{ runner.os }}-${{ hashFiles('Cargo.lock') }}"
           cache-on-failure: true
       - name: Check formatting (cargo fmt)
-        working-directory: src/core
+        working-directory: apps/desktop-server
         run: cargo fmt --check
       - name: Prepare SQLite database
-        working-directory: src/core
+        working-directory: apps/desktop-server
         run: |
           for f in $(ls src/database/migrations/*.sql | sort); do
             sqlite3 dev.db < "$f"
           done
       - name: Lint Rust (clippy)
-        working-directory: src/core
+        working-directory: apps/desktop-server
         env:
-          DATABASE_URL: sqlite:dev.db
+          DATABASE_URL: sqlite:apps/desktop-server/dev.db
         run: cargo clippy -- -D warnings
       - name: Build test binaries
-        working-directory: src/core
+        working-directory: apps/desktop-server
         env:
-          DATABASE_URL: sqlite:dev.db
+          DATABASE_URL: sqlite:apps/desktop-server/dev.db
         run: cargo test --no-run
       - name: Run Rust tests
-        working-directory: src/core
+        working-directory: apps/desktop-server
         env:
-          DATABASE_URL: sqlite:dev.db
+          DATABASE_URL: sqlite:apps/desktop-server/dev.db
         run: cargo test --no-fail-fast

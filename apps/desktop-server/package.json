@@ -1,0 +1,13 @@
+{
+  "name": "desktop-server",
+  "private": true,
+  "scripts": {
+    "dev": "tauri dev --config tauri.conf.json",
+    "build": "tauri build --config tauri.conf.json",
+    "build:windows": "tauri build --config tauri.conf.json --config tauri.windows.msi.conf.json",
+    "test": "cargo test"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.11.4"
+  }
+}

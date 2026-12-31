@@ -23,10 +23,10 @@ export default defineConfig(({ mode: _mode }) => ({
     hmr: process.env.TAURI_DEV_HOST
       ? { protocol: "ws", host: process.env.TAURI_DEV_HOST, port: 8080 }
       : { overlay: false },
-    watch: { ignored: ["**/src/core/**"] },
+    watch: { ignored: ["**/desktop-server/**"] },
   },
   plugins: [react(), tailwindcss()],
-  publicDir: path.resolve(__dirname, "../../public"),
+  publicDir: path.resolve(__dirname, "public"),
   build: {
     outDir: path.resolve(__dirname, "dist"),
     emptyOutDir: true,

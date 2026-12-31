@@ -1,4 +1,4 @@
-# src/ui — React / TypeScript Layer
+# apps/desktop-ui — React / TypeScript Layer
 
 ## Key Libraries
 
@@ -15,10 +15,10 @@
 
 ## Calling Tauri Commands
 
-Always use the typed wrapper in `src/ui/src/lib/tauri.ts` — never call `invoke` directly in components.
+Always use the typed wrapper in `apps/desktop-ui/src/lib/tauri.ts` — never call `invoke` directly in components.
 
 ```typescript
-// src/ui/src/lib/tauri.ts
+// apps/desktop-ui/src/lib/tauri.ts
 import { invoke } from '@tauri-apps/api/core';
 
 export async function myCommand(arg: string): Promise<MyResponse> {
@@ -46,7 +46,7 @@ return () => { unlisten(); };
 ## Folder Structure
 
 ```
-src/ui/src/
+apps/desktop-ui/src/
 ├── assets/          # Static assets (images, fonts)
 ├── components/      # Reusable UI components (no business logic)
 │   └── ui/          # Base design system components
@@ -69,7 +69,7 @@ src/ui/src/
 ## TypeScript Conventions
 
 - `strict: true` is enabled — no implicit `any`, no non-null assertions without justification.
-- All IPC payload types live in `src/ui/src/types/` and mirror the Rust structs (camelCase fields).
+- All IPC payload types live in `apps/desktop-ui/src/types/` and mirror the Rust structs (camelCase fields).
 - Use `interface` for object shapes, `type` for unions and aliases.
 - Prefix event handler props with `on` (e.g., `onSubmit`, `onClose`).
 - Enums: use `const enum` only for pure compile-time constants; prefer union string types otherwise.
@@ -84,7 +84,7 @@ src/ui/src/
 ## State Management
 
 - **[YOUR TOOL e.g. Zustand]**: one store file per feature domain in `features/[feature]/[feature].store.ts`.
-- Global cross-feature state in `src/ui/src/stores/`.
+- Global cross-feature state in `apps/desktop-ui/src/stores/`.
 - Server/async state (Tauri command results) managed via **[YOUR TOOL e.g. TanStack Query]** — do not cache Tauri responses manually in component state.
 
 ## Do NOT

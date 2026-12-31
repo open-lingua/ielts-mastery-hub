@@ -2,7 +2,7 @@ name: release-please
 
 # Orchestrates version bumps + changelog generation from Conventional Commits.
 # See RELEASES.md for the full release process (this workflow replaces manual
-# edits to package.json / src/core/Cargo.toml / src/core/tauri.conf.json /
+# edits to package.json / apps/desktop-server/Cargo.toml / apps/desktop-server/tauri.conf.json /
 # RELEASES.md).
 #
 # NOTE on RELEASE_PLEASE_TOKEN: GitHub Actions never lets a workflow step
@@ -57,15 +57,14 @@ jobs:
 
       - uses: dtolnay/rust-toolchain@stable
 
-      - uses: oven-sh/setup-bun@v2
+      - uses: actions/setup-node@v4
         with:
-          bun-version: latest
+          node-version-file: .nvmrc
 
       - name: Refresh Cargo.lock for the bumped core crate version
         # Only resolves the dependency graph (no compilation needed), so this
         # doesn't require the Tauri/webkit2gtk system dependencies that a full
         # `cargo check`/`cargo build` would.
-        working-directory: src/core
         run: cargo generate-lockfile
 
       - name: Regenerate the MSI WiX version overlay for the bumped version
@@ -73,16 +72,16 @@ jobs:
         # transformation the msi/WiX bundle target requires, so it's
         # regenerated here instead. See scripts/sync-msi-version.mjs and
         # RELEASES.md's version automation section.
-        run: bun scripts/sync-msi-version.mjs
+        run: node scripts/sync-msi-version.mjs
 
       - name: Commit and push if Cargo.lock or the MSI overlay changed
         # A single commit/push for both files avoids a race between separate
         # jobs pushing to the same Release PR branch.
         run: |
-          if ! git diff --quiet -- src/core/Cargo.lock src/core/tauri.windows.msi.conf.json; then
+          if ! git diff --quiet -- Cargo.lock apps/desktop-server/tauri.windows.msi.conf.json; then
             git config user.name "github-actions[bot]"
             git config user.email "github-actions[bot]@users.noreply.github.com"
-            git add src/core/Cargo.lock src/core/tauri.windows.msi.conf.json
+            git add Cargo.lock apps/desktop-server/tauri.windows.msi.conf.json
             git commit -m "chore: sync MSI version and refresh Cargo.lock for release"
             git push
           else

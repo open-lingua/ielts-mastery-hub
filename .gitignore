@@ -38,7 +38,9 @@ dist-ssr
 # Added by cargo
 
 /target
-src/core/target/
+
+# Turborepo
+.turbo
 
 /code
 
