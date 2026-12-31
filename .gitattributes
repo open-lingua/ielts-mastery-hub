@@ -3,7 +3,7 @@
 # Build output
 *.css linguist-generated
 *.js  linguist-generated
-src/ui/index.html linguist-generated
+apps/desktop-ui/index.html linguist-generated
 
 # SQL files (PLpgSQL)
 *.sql linguist-vendored
@@ -13,7 +13,7 @@ src/ui/index.html linguist-generated
 *.md linguist-documentation
 *.mdx linguist-documentation
 
-# Installer scripts (website/static/install/install.sh, install.ps1)
+# Installer scripts (apps/docs/static/install/install.sh, install.ps1)
 *.sh linguist-detectable=false
 *.ps1 linguist-detectable=false
 
@@ -29,8 +29,8 @@ dist/**/* linguist-generated
 scripts/**/* linguist-generated
 
 # Generated JSON schemas
-src/core/gen/**/* linguist-generated
+apps/desktop-server/gen/**/* linguist-generated
 
 # Docusaurus docs
-website/docs/**/*
-website/blog/**/*
+apps/docs/docs/**/*
+apps/docs/blog/**/*

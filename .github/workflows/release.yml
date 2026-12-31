@@ -39,7 +39,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - uses: oven-sh/setup-bun@v2
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
 
       - name: Install system dependencies (Tauri 2 / Linux)
         if: matrix.platform == 'ubuntu-22.04' || matrix.platform == 'ubuntu-22.04-arm'
@@ -70,15 +75,15 @@ jobs:
 
       - uses: Swatinem/rust-cache@v2
         with:
-          workspaces: "src/core -> target"
-          shared-key: "release-${{ matrix.target }}-${{ hashFiles('src/core/Cargo.lock') }}"
+          workspaces: ". -> target"
+          shared-key: "release-${{ matrix.target }}-${{ hashFiles('Cargo.lock') }}"
           cache-on-failure: true
 
       - name: Install frontend dependencies
-        run: bun install --frozen-lockfile
+        run: pnpm install --frozen-lockfile
 
       - name: Prepare SQLite database (for sqlx compile-time macros)
-        working-directory: src/core
+        working-directory: apps/desktop-server
         shell: bash
         run: |
           for f in $(ls src/database/migrations/*.sql | sort); do
@@ -88,15 +93,16 @@ jobs:
       - uses: tauri-apps/tauri-action@v0
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          DATABASE_URL: sqlite:dev.db
+          DATABASE_URL: sqlite:apps/desktop-server/dev.db
         with:
-          projectPath: src/core
+          projectPath: apps/desktop-server
+          tauriScript: pnpm exec tauri
           releaseId: ${{ github.event.release.id }}
-          # tauri-action runs the CLI with cwd = projectPath (src/core), so
-          # the overlay path here is relative to src/core, not the repo root.
+          # tauri-action runs the CLI with cwd = projectPath (apps/desktop-server), so
+          # the overlay path here is relative to apps/desktop-server, not the repo root.
           # Only Windows needs it: the msi/WiX bundle target requires an
           # all-numeric version, unlike nsis/dmg/deb/rpm/appimage. See
-          # src/core/tauri.windows.msi.conf.json and RELEASES.md.
+          # apps/desktop-server/tauri.windows.msi.conf.json and RELEASES.md.
           args: >-
             --target ${{ matrix.target }}
             ${{ runner.os == 'Windows' && '--config tauri.windows.msi.conf.json' || '' }}

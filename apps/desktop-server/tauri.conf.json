@@ -3,10 +3,10 @@
   "version": "2.0.0",
   "identifier": "com.openlingua.ieltsmasteryhub",
   "build": {
-    "frontendDist": "../ui/dist",
+    "frontendDist": "../desktop-ui/dist",
     "devUrl": "http://localhost:8080",
-    "beforeDevCommand": "bun run dev",
-    "beforeBuildCommand": "bun run build"
+    "beforeDevCommand": "pnpm --filter @open-lingua/desktop-ui dev",
+    "beforeBuildCommand": "pnpm --filter @open-lingua/desktop-ui build"
   },
   "app": {
     "withGlobalTauri": false,
