@@ -84,7 +84,7 @@ jobs:
         working-directory: apps/desktop-server
         shell: bash
         run: |
-          for f in $(ls src/database/migrations/*.sql | sort); do
+          for f in $(ls ../../crates/core-db/src/database/migrations/*.sql | sort); do
             sqlite3 dev.db < "$f"
           done
 

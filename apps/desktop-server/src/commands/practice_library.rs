@@ -1,12 +1,12 @@
 use tauri::State;
 
-use crate::database::Db;
-use crate::error::AppError;
-use crate::models::pagination::{
+use core_db::database::Db;
+use core_db::repositories::practice_library;
+use core_domain::error::AppError;
+use core_domain::models::pagination::{
     build_pagination, offset_for, PaginatedResponse, PaginationParams,
 };
-use crate::models::practice_library::PracticeTestCard;
-use crate::repositories::practice_library;
+use core_domain::models::practice_library::PracticeTestCard;
 
 #[tauri::command]
 pub async fn list_practice_tests(

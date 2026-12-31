@@ -1,8 +1,8 @@
 use tauri::State;
 
-use crate::database::Db;
-use crate::models::writing_tests::{CreateWritingTest, UpdateWritingTest, WritingTest};
-use crate::repositories::writing_tests as repo;
+use core_db::database::Db;
+use core_db::repositories::writing_tests as repo;
+use core_domain::models::writing_tests::{CreateWritingTest, UpdateWritingTest, WritingTest};
 
 #[tauri::command]
 pub async fn get_writing_tests(

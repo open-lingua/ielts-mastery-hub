@@ -1,8 +1,8 @@
 use tauri::State;
 
-use crate::database::Db;
-use crate::models::profiles::{CreateProfile, Profile, UpdateProfile};
-use crate::repositories::profiles as repo;
+use core_db::database::Db;
+use core_db::repositories::profiles as repo;
+use core_domain::models::profiles::{CreateProfile, Profile, UpdateProfile};
 
 #[tauri::command]
 pub async fn get_profiles(db: State<'_, Db>, id: String) -> Result<Option<Profile>, String> {

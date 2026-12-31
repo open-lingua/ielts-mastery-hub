@@ -1,10 +1,10 @@
 use tauri::State;
 
-use crate::database::Db;
-use crate::models::user_test_sessions::{
+use core_db::database::Db;
+use core_db::repositories::user_test_sessions as repo;
+use core_domain::models::user_test_sessions::{
     CreateUserTestSession, UpdateUserTestSession, UserTestSession,
 };
-use crate::repositories::user_test_sessions as repo;
 
 #[tauri::command]
 pub async fn get_user_test_sessions(

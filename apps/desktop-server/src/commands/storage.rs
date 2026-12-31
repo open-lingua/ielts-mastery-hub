@@ -31,7 +31,7 @@ async fn save_writing_asset(
     let ext = file_name.rsplit('.').next().unwrap_or("bin");
     let stored_name = format!("figure.{}", ext);
 
-    let home = crate::database::home_dir().ok_or_else(|| {
+    let home = core_db::database::home_dir().ok_or_else(|| {
         std::io::Error::new(
             std::io::ErrorKind::NotFound,
             "HOME/USERPROFILE environment variable is not set",
@@ -65,7 +65,7 @@ async fn save_file(
         ext
     );
 
-    let home = crate::database::home_dir().ok_or_else(|| {
+    let home = core_db::database::home_dir().ok_or_else(|| {
         std::io::Error::new(
             std::io::ErrorKind::NotFound,
             "HOME/USERPROFILE environment variable is not set",

@@ -1,9 +1,9 @@
 use serde::{Deserialize, Serialize};
 use tauri::State;
 
-use crate::database::Db;
-use crate::services::{ai_configuration_service, ai_provider_client};
-use crate::state::AiConfigKey;
+use core_db::database::Db;
+use core_services::services::{ai_configuration_service, ai_provider_client};
+use core_services::state::AiConfigKey;
 
 const MAX_RESPONSE_LEN: usize = 10_000;
 const MAX_PROMPT_LEN: usize = 5_000;

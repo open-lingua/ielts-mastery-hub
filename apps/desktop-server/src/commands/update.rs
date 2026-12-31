@@ -1,4 +1,4 @@
-use crate::services::update_service::{self, UpdateCheckResult};
+use core_services::services::update_service::{self, UpdateCheckResult};
 
 /// Checks GitHub for the latest release of this repo and returns its version + release page URL.
 /// Comparison-only — the frontend decides whether to surface an "update available" indicator and

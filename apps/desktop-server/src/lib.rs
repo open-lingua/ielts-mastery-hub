@@ -1,11 +1,5 @@
 pub mod commands;
-pub mod crypto;
 pub mod database;
-pub mod error;
-pub mod models;
-pub mod repositories;
-pub mod services;
-pub mod state;
 
 use tauri::Manager;
 
@@ -28,13 +22,13 @@ pub fn run() {
                     window.open_devtools();
                 }
             }
-            let db_url = database::resolve_database_url()?;
-            let db_path = database::resolve_db_path(&db_url);
+            let db_url = core_db::database::resolve_database_url()?;
+            let db_path = core_db::database::resolve_db_path(&db_url);
             if let Some(parent) = db_path.parent() {
                 std::fs::create_dir_all(parent)?;
             }
-            let ai_config_key = crypto::load_or_create_key(&db_path)?;
-            app.manage(state::AiConfigKey(ai_config_key));
+            let ai_config_key = core_services::crypto::load_or_create_key(&db_path)?;
+            app.manage(core_services::state::AiConfigKey(ai_config_key));
 
             let pool = tauri::async_runtime::block_on(database::init(app.handle()))?;
             app.manage(pool);

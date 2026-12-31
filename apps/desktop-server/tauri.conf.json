@@ -38,9 +38,9 @@
       "icons/icon.png"
     ],
     "resources": {
-      "src/database/seeds/reading": "seeds/reading",
-      "src/database/seeds/listening": "seeds/listening",
-      "src/database/seeds/writing": "seeds/writing"
+      "../../crates/core-db/src/database/seeds/reading": "seeds/reading",
+      "../../crates/core-db/src/database/seeds/listening": "seeds/listening",
+      "../../crates/core-db/src/database/seeds/writing": "seeds/writing"
     }
   }
 }

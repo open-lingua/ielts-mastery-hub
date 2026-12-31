@@ -1,10 +1,10 @@
 use tauri::State;
 
-use crate::database::Db;
-use crate::models::listening_questions::{
+use core_db::database::Db;
+use core_db::repositories::listening_questions as repo;
+use core_domain::models::listening_questions::{
     CreateListeningQuestion, ListeningQuestion, UpdateListeningQuestion,
 };
-use crate::repositories::listening_questions as repo;
 
 #[tauri::command]
 pub async fn get_listening_questions(

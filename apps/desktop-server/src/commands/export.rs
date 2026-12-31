@@ -1,8 +1,8 @@
 use tauri::{AppHandle, State};
 use tauri_plugin_dialog::DialogExt;
 
-use crate::database::Db;
-use crate::services::export_service::{self, ExportResult};
+use core_db::database::Db;
+use core_services::services::export_service::{self, ExportResult};
 
 /// Builds the export zip in memory, then prompts the admin with a native "Save As" dialog to
 /// choose the destination. Returns `Ok(None)` if the admin cancels the dialog (not an error).
