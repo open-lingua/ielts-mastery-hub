@@ -6,27 +6,27 @@ Desktop IELTS preparation platform with timed reading, listening, AI-graded writ
 ## Tech Stack
 | Layer    | Technology                              | Location   |
 |----------|-----------------------------------------|------------|
-| Backend  | Rust, Tauri@2                           | `src/core` |
-| Frontend | React@19, TypeScript  | `src/ui`   |
+| Backend  | Rust, Tauri@2                           | `apps/desktop-server` |
+| Frontend | React@19, TypeScript  | `apps/desktop-ui`   |
 
 ## Dev & Build Commands
 
 ```bash
 # Install dependencies
-bun install
+npm install
 
 # Run in development mode (starts both Rust + Vite dev server)
-bun tauri dev
+npm run tauri
 
 # Build for production
-bun tauri build
+npm run tauri:build
 ```
 
 > Rust is compiled by Tauri automatically. Do not run `cargo` commands for the app binary directly unless working on isolated Rust logic.
 
 ## Tauri IPC — How the Two Layers Communicate
 
-- **Commands**: Frontend calls Rust functions via `invoke('command_name', { args })`. Commands are defined in `src/core/src/commands/`.
+- **Commands**: Frontend calls Rust functions via `invoke('command_name', { args })`. Commands are defined in `apps/desktop-server/src/commands/`.
 - **Events**: Rust emits events via `app_handle.emit(...)`. Frontend listens with `listen('event_name', handler)` from `@tauri-apps/api/event`.
 - All command arguments and return types must be serializable (`serde::Serialize` / `serde::Deserialize` on Rust side; matching TypeScript interfaces on frontend).
 
@@ -62,8 +62,8 @@ bun tauri build
 
 Before modifying code in a layer, read the corresponding context file (both files are identical — pick either):
 
-- **`src/core/*`** (Rust/Tauri backend): `src/core/AGENTS.md` or `src/core/CLAUDE.md` — both files have identical content.
-- **`src/ui/*`** (React/TS frontend): `src/ui/AGENTS.md` or `src/ui/CLAUDE.md` — both files have identical content.
+- **`apps/desktop-server/*`** (Rust/Tauri backend): `apps/desktop-server/AGENTS.md` or `apps/desktop-server/CLAUDE.md` — both files have identical content.
+- **`apps/desktop-ui/*`** (React/TS frontend): `apps/desktop-ui/AGENTS.md` or `apps/desktop-ui/CLAUDE.md` — both files have identical content.
 
 ## Project Documentation
 
@@ -75,7 +75,7 @@ Before modifying code in a layer, read the corresponding context file (both file
 ## Environment Variables & Config
 
 - Frontend env vars: defined in `.env` / `.env.local` — must be prefixed with `VITE_` to be exposed.
-- Tauri config: `src/core/tauri.conf.json` — controls permissions, window settings, bundle identifiers. `src/core/tauri.windows.msi.conf.json` is a generated overlay (see `scripts/sync-msi-version.mjs`) applied only for Windows MSI builds; never hand-edit it.
+- Tauri config: `apps/desktop-server/tauri.conf.json` — controls permissions, window settings, bundle identifiers. `apps/desktop-server/tauri.windows.msi.conf.json` is a generated overlay (see `scripts/sync-msi-version.mjs`) applied only for Windows MSI builds; never hand-edit it.
 - **Never expose secrets to the frontend** — secrets must stay in the Rust layer.
 - Key env vars in use:
   - `VITE_[YOUR KEY]` — [YOUR PURPOSE]

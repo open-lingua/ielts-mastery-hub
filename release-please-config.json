@@ -21,12 +21,12 @@
   "extra-files": [
     {
       "type": "toml",
-      "path": "src/core/Cargo.toml",
+      "path": "apps/desktop-server/Cargo.toml",
       "jsonpath": "$.package.version"
     },
     {
       "type": "json",
-      "path": "src/core/tauri.conf.json",
+      "path": "apps/desktop-server/tauri.conf.json",
       "jsonpath": "$.version"
     }
   ],

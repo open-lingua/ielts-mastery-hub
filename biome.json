@@ -50,11 +50,11 @@
   },
   "files": {
     "includes": [
-      "src/ui/**/*.ts",
-      "src/ui/**/*.tsx",
-      "src/ui/**/*.js",
-      "src/ui/**/*.jsx",
-      "src/ui/**/*.json"
+      "apps/desktop-ui/**/*.ts",
+      "apps/desktop-ui/**/*.tsx",
+      "apps/desktop-ui/**/*.js",
+      "apps/desktop-ui/**/*.jsx",
+      "apps/desktop-ui/**/*.json"
     ]
   }
 }

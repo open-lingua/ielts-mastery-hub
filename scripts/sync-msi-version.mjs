@@ -1,9 +1,9 @@
 #!/usr/bin/env node
-// Generates src/core/tauri.windows.msi.conf.json from package.json's canonical
+// Generates apps/desktop-server/tauri.windows.msi.conf.json from package.json's canonical
 // version. Tauri's `msi` bundle target (WiX) requires an all-numeric 4-part
 // version (each field <= 65535), so a semver pre-release like `1.0.1-rc.2`
 // must be mapped to a WiX-safe `1.0.1.2`. This file is generated — never
-// hand-edit src/core/tauri.windows.msi.conf.json; run this script (or let the
+// hand-edit apps/desktop-server/tauri.windows.msi.conf.json; run this script (or let the
 // release-please automation run it) instead. See RELEASES.md's version
 // automation section.
 
@@ -16,7 +16,7 @@ const repoRoot = path.resolve(
   "..",
 );
 
-const MSI_CONFIG_PATH = "src/core/tauri.windows.msi.conf.json";
+const MSI_CONFIG_PATH = "apps/desktop-server/tauri.windows.msi.conf.json";
 const MAX_FIELD = 65535;
 
 /**

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Fails with a non-zero exit code if the version strings tracked across
-// package.json, src/core/Cargo.toml and src/core/tauri.conf.json ever drift
-// apart, or if the generated src/core/tauri.windows.msi.conf.json WiX version
+// package.json, apps/desktop-server/Cargo.toml and apps/desktop-server/tauri.conf.json ever drift
+// apart, or if the generated apps/desktop-server/tauri.windows.msi.conf.json WiX version
 // no longer matches the canonical version. This is the CI safety net
 // described in RELEASES.md's version automation section — it guards against
 // manual edits reintroducing drift even when release-please is the source of
@@ -39,12 +39,12 @@ function readCargoTomlVersion(relativePath) {
 const sources = [
   { file: "package.json", version: readPackageJsonVersion("package.json") },
   {
-    file: "src/core/Cargo.toml",
-    version: readCargoTomlVersion("src/core/Cargo.toml"),
+    file: "apps/desktop-server/Cargo.toml",
+    version: readCargoTomlVersion("apps/desktop-server/Cargo.toml"),
   },
   {
-    file: "src/core/tauri.conf.json",
-    version: readPackageJsonVersion("src/core/tauri.conf.json"),
+    file: "apps/desktop-server/tauri.conf.json",
+    version: readPackageJsonVersion("apps/desktop-server/tauri.conf.json"),
   },
 ];
 
@@ -67,7 +67,7 @@ const canonicalVersion = [...versions][0];
 // The MSI overlay legitimately differs from the canonical version (WiX
 // requires an all-numeric 4-part version), so it can't be compared with the
 // exact-match Set above — instead assert it equals the derived WiX version.
-const msiConfigFile = "src/core/tauri.windows.msi.conf.json";
+const msiConfigFile = "apps/desktop-server/tauri.windows.msi.conf.json";
 let msiWixVersion;
 try {
   const msiConfig = JSON.parse(
