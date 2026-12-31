@@ -54,7 +54,12 @@
       "apps/desktop-ui/**/*.tsx",
       "apps/desktop-ui/**/*.js",
       "apps/desktop-ui/**/*.jsx",
-      "apps/desktop-ui/**/*.json"
+      "apps/desktop-ui/**/*.json",
+      "packages/**/*.ts",
+      "packages/**/*.tsx",
+      "packages/**/*.js",
+      "packages/**/*.jsx",
+      "packages/**/*.json"
     ]
   }
 }

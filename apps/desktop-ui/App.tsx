@@ -1,9 +1,9 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import React from "react";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
-import { Toaster as Sonner } from "@/components/ui/sonner";
-import { Toaster } from "@/components/ui/toaster";
-import { TooltipProvider } from "@/components/ui/tooltip";
+import { Toaster as Sonner } from "@repo/ui/components/sonner";
+import { Toaster } from "@repo/ui/components/toaster";
+import { TooltipProvider } from "@repo/ui/components/tooltip";
 
 class ErrorBoundary extends React.Component<{ children: React.ReactNode }, { error: Error | null }> {
   state = { error: null };
@@ -24,18 +24,18 @@ class ErrorBoundary extends React.Component<{ children: React.ReactNode }, { err
   }
 }
 
-import { ThemeProvider } from "@/contexts/ThemeContext";
-import AdminDashboard from "./pages/admin/AdminDashboard";
-import AiConfigurations from "./pages/admin/AiConfigurations";
-import ContentLibrary from "./pages/admin/ContentLibrary";
-import CreateContent from "./pages/admin/CreateContent";
-import ImportDataset from "./pages/admin/ImportDataset";
-import Dashboard from "./pages/Dashboard";
-import ListeningModule from "./pages/ListeningModule";
-import NotFound from "./pages/NotFound";
-import ReadingModule from "./pages/ReadingModule";
-import TestLibrary from "./pages/TestLibrary";
-import WritingSimulator from "./pages/WritingSimulator";
+import { ThemeProvider } from "@repo/ui/contexts/ThemeContext";
+import AdminDashboard from "@repo/app-shared/pages/admin/AdminDashboard";
+import AiConfigurations from "@repo/app-shared/pages/admin/AiConfigurations";
+import ContentLibrary from "@repo/app-shared/pages/admin/ContentLibrary";
+import CreateContent from "@repo/app-shared/pages/admin/CreateContent";
+import ImportDataset from "@repo/app-shared/pages/admin/ImportDataset";
+import Dashboard from "@repo/app-shared/pages/Dashboard";
+import ListeningModule from "@repo/app-shared/pages/ListeningModule";
+import NotFound from "@repo/app-shared/pages/NotFound";
+import ReadingModule from "@repo/app-shared/pages/ReadingModule";
+import TestLibrary from "@repo/app-shared/pages/TestLibrary";
+import WritingSimulator from "@repo/app-shared/pages/WritingSimulator";
 
 const queryClient = new QueryClient();
 
